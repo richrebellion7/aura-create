@@ -1,5 +1,8 @@
 # AuraCreate — AI-Directed Vertical Video Editing Studio
 
+**Live Studio App:** https://aura-create.vercel.app/  
+**Backend API (Health):** https://auracreate-api.onrender.com/api/health
+
 AuraCreate is an AI-directed 9:16 video editing pipeline and full-stack studio workspace. Creators upload raw photos, video clips, music, and optional reference reels, describe what they want in plain English, and receive beat-synced `1080×1920` MP4 reels refined through chat.
 
 > **Core rule:** The LLM decides, deterministic code executes. Gemini outputs strictly Pydantic-validated `Timeline JSON`; deterministic Python compiles whitelisted, non-shell FFmpeg commands.

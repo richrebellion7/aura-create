@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "QACheckResult": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "severity": {
+          "default": "error",
+          "enum": [
+            "error",
+            "warning"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "passed",
+        "message"
+      ],
+      "title": "QACheckResult",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "output_path": {
+      "title": "Output Path",
+      "type": "string"
+    },
+    "preset": {
+      "title": "Preset",
+      "type": "string"
+    },
+    "duration_s": {
+      "minimum": 0.0,
+      "title": "Duration S",
+      "type": "number"
+    },
+    "width": {
+      "minimum": 0,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "minimum": 0,
+      "title": "Height",
+      "type": "integer"
+    },
+    "fps": {
+      "minimum": 0.0,
+      "title": "Fps",
+      "type": "number"
+    },
+    "video_codec": {
+      "default": "unknown",
+      "title": "Video Codec",
+      "type": "string"
+    },
+    "audio_codec": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Audio Codec"
+    },
+    "integrated_lufs": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Integrated Lufs"
+    },
+    "cut_on_beat_ratio": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cut On Beat Ratio"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/QACheckResult"
+      },
+      "title": "Checks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "passed",
+    "output_path",
+    "preset",
+    "duration_s",
+    "width",
+    "height",
+    "fps"
+  ],
+  "title": "QAReport",
+  "type": "object"
+}

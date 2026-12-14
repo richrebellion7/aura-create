@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aura-create"
+version = "0.1.0"
+description = "AuraCreate M0 CLI & backend modules"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.165.0",
+    "google-genai==3.6.1",
+    "librosa==1.0.1",
+    "numpy==2.5.5",
+    "opencv-python-headless==5.1.0.95",
+    "pillow==13.0.0",
+    "pydantic==2.14.4",
+    "python-dotenv==1.2.4",
+    "python-multipart==0.0.34",
+    "rich==15.0.0",
+    "scenedetect==0.7.3",
+    "soundfile==0.14.0",
+    "typer==0.29.3",
+    "uvicorn==0.55.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx==0.29.0",
+    "pytest==9.2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["aura*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

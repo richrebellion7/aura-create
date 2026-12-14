@@ -1,0 +1,130 @@
+{
+  "description": "Strict schema returned by Gemini for sampled frames of a scene.",
+  "properties": {
+    "description": {
+      "maxLength": 400,
+      "minLength": 3,
+      "title": "Description",
+      "type": "string"
+    },
+    "objects": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Objects",
+      "type": "array"
+    },
+    "environment": {
+      "maxLength": 120,
+      "minLength": 2,
+      "title": "Environment",
+      "type": "string"
+    },
+    "lighting": {
+      "enum": [
+        "golden_hour",
+        "daylight",
+        "overcast",
+        "blue_hour",
+        "night",
+        "indoor_warm",
+        "indoor_cool",
+        "mixed"
+      ],
+      "title": "Lighting",
+      "type": "string"
+    },
+    "time_of_day": {
+      "enum": [
+        "dawn",
+        "morning",
+        "midday",
+        "afternoon",
+        "sunset",
+        "night",
+        "unknown"
+      ],
+      "title": "Time Of Day",
+      "type": "string"
+    },
+    "camera_motion": {
+      "enum": [
+        "static",
+        "pan",
+        "tilt",
+        "tracking",
+        "drone",
+        "handheld",
+        "zoom"
+      ],
+      "title": "Camera Motion",
+      "type": "string"
+    },
+    "people_present": {
+      "title": "People Present",
+      "type": "boolean"
+    },
+    "shot_type": {
+      "enum": [
+        "wide",
+        "medium",
+        "close",
+        "drone",
+        "pov",
+        "detail"
+      ],
+      "title": "Shot Type",
+      "type": "string"
+    },
+    "aesthetic_score": {
+      "maximum": 10.0,
+      "minimum": 1.0,
+      "title": "Aesthetic Score",
+      "type": "number"
+    },
+    "usable": {
+      "title": "Usable",
+      "type": "boolean"
+    },
+    "unusable_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unusable Reason"
+    },
+    "subject_center_x": {
+      "default": 0.5,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Subject Center X",
+      "type": "number"
+    },
+    "subject_center_y": {
+      "default": 0.5,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Subject Center Y",
+      "type": "number"
+    }
+  },
+  "required": [
+    "description",
+    "environment",
+    "lighting",
+    "time_of_day",
+    "camera_motion",
+    "people_present",
+    "shot_type",
+    "aesthetic_score",
+    "usable"
+  ],
+  "title": "SceneAnalysisLLM",
+  "type": "object"
+}

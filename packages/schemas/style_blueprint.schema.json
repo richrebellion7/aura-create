@@ -1,0 +1,347 @@
+{
+  "$defs": {
+    "AudioStyleStats": {
+      "properties": {
+        "bpm": {
+          "minimum": 0.0,
+          "title": "Bpm",
+          "type": "number"
+        },
+        "cut_on_beat_ratio": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Cut On Beat Ratio",
+          "type": "number"
+        },
+        "energy_curve": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Energy Curve",
+          "type": "array"
+        }
+      },
+      "required": [
+        "bpm",
+        "cut_on_beat_ratio"
+      ],
+      "title": "AudioStyleStats",
+      "type": "object"
+    },
+    "ColorStyleStats": {
+      "properties": {
+        "temperature": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "saturation": {
+          "maximum": 1.8,
+          "minimum": 0.5,
+          "title": "Saturation",
+          "type": "number"
+        },
+        "contrast": {
+          "maximum": 1.5,
+          "minimum": 0.7,
+          "title": "Contrast",
+          "type": "number"
+        },
+        "brightness": {
+          "maximum": 0.2,
+          "minimum": -0.2,
+          "title": "Brightness",
+          "type": "number"
+        },
+        "vignette": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Vignette",
+          "type": "number"
+        },
+        "lut_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lut Id"
+        }
+      },
+      "required": [
+        "temperature",
+        "saturation",
+        "contrast",
+        "brightness",
+        "vignette"
+      ],
+      "title": "ColorStyleStats",
+      "type": "object"
+    },
+    "PacingStats": {
+      "properties": {
+        "avg_shot_s": {
+          "exclusiveMinimum": 0.0,
+          "title": "Avg Shot S",
+          "type": "number"
+        },
+        "median_shot_s": {
+          "exclusiveMinimum": 0.0,
+          "title": "Median Shot S",
+          "type": "number"
+        },
+        "cut_rate_curve": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Cut Rate Curve",
+          "type": "array"
+        },
+        "hook_s": {
+          "exclusiveMinimum": 0.0,
+          "title": "Hook S",
+          "type": "number"
+        },
+        "shot_lengths_s": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Shot Lengths S",
+          "type": "array"
+        }
+      },
+      "required": [
+        "avg_shot_s",
+        "median_shot_s",
+        "hook_s"
+      ],
+      "title": "PacingStats",
+      "type": "object"
+    },
+    "ShotMix": {
+      "properties": {
+        "wide": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Wide",
+          "type": "number"
+        },
+        "medium": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Medium",
+          "type": "number"
+        },
+        "close": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Close",
+          "type": "number"
+        },
+        "drone": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Drone",
+          "type": "number"
+        },
+        "detail": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Detail",
+          "type": "number"
+        }
+      },
+      "required": [
+        "wide",
+        "medium",
+        "close",
+        "drone",
+        "detail"
+      ],
+      "title": "ShotMix",
+      "type": "object"
+    },
+    "StructureBeat": {
+      "properties": {
+        "beat": {
+          "enum": [
+            "hook",
+            "build",
+            "peak",
+            "resolution"
+          ],
+          "title": "Beat",
+          "type": "string"
+        },
+        "start_pct": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Start Pct",
+          "type": "number"
+        },
+        "end_pct": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "End Pct",
+          "type": "number"
+        }
+      },
+      "required": [
+        "beat",
+        "start_pct",
+        "end_pct"
+      ],
+      "title": "StructureBeat",
+      "type": "object"
+    },
+    "TextStyleStats": {
+      "properties": {
+        "position": {
+          "default": "bottom",
+          "enum": [
+            "top",
+            "center",
+            "bottom"
+          ],
+          "title": "Position",
+          "type": "string"
+        },
+        "style_id": {
+          "default": "clean_white",
+          "title": "Style Id",
+          "type": "string"
+        },
+        "density_per_10s": {
+          "minimum": 0.0,
+          "title": "Density Per 10S",
+          "type": "number"
+        },
+        "avg_on_screen_s": {
+          "minimum": 0.0,
+          "title": "Avg On Screen S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "density_per_10s",
+        "avg_on_screen_s"
+      ],
+      "title": "TextStyleStats",
+      "type": "object"
+    },
+    "TransitionMix": {
+      "properties": {
+        "cut": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Cut",
+          "type": "number"
+        },
+        "fade": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Fade",
+          "type": "number"
+        },
+        "dissolve": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Dissolve",
+          "type": "number"
+        },
+        "slide": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Slide",
+          "type": "number"
+        },
+        "zoom": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Zoom",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cut",
+        "fade",
+        "dissolve",
+        "slide",
+        "zoom"
+      ],
+      "title": "TransitionMix",
+      "type": "object"
+    }
+  },
+  "description": "Measured Style Blueprint extracted from a reference reel (Section 8).",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "source_reference_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Reference Ids",
+      "type": "array"
+    },
+    "duration_s": {
+      "exclusiveMinimum": 0.0,
+      "title": "Duration S",
+      "type": "number"
+    },
+    "aspect_ratio": {
+      "default": "9:16",
+      "title": "Aspect Ratio",
+      "type": "string"
+    },
+    "pacing": {
+      "$ref": "#/$defs/PacingStats"
+    },
+    "audio": {
+      "$ref": "#/$defs/AudioStyleStats"
+    },
+    "color": {
+      "$ref": "#/$defs/ColorStyleStats"
+    },
+    "transitions": {
+      "$ref": "#/$defs/TransitionMix"
+    },
+    "text": {
+      "$ref": "#/$defs/TextStyleStats"
+    },
+    "structure": {
+      "items": {
+        "$ref": "#/$defs/StructureBeat"
+      },
+      "title": "Structure",
+      "type": "array"
+    },
+    "shot_mix": {
+      "$ref": "#/$defs/ShotMix"
+    }
+  },
+  "required": [
+    "name",
+    "duration_s",
+    "pacing",
+    "audio",
+    "color",
+    "transitions",
+    "text",
+    "shot_mix"
+  ],
+  "title": "StyleBlueprint",
+  "type": "object"
+}

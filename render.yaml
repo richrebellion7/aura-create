@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: auracreate-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: standard
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: AURA_GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: AURA_GEMINI_EMBED_MODEL
+        value: text-embedding-004
+      - key: AURA_CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
